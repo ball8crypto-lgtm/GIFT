@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$GIFT Token - Unwrap Your Fortune</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #2ecc71;
+            --dark-green: #27ae60;
+            --gold: #f39c12;
+            --light-gold: #f1c40f;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 8s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 20px rgba(243, 156, 18, 0.3);
+            margin-bottom: 0.5rem;
+            display: none;
+        }
+
+        .logo.show {
+            display: block;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .tagline {
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            display: none;
+        }
+
+        .tagline.show {
+            display: block;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        /* Gift Box Container */
+        .gift-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+            perspective: 1000px;
+            margin: 3rem 0;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05) rotateY(5deg);
+        }
+
+        /* Box Base */
+        .box-base {
+            width: 100%;
+            height: 80%;
+            background: linear-gradient(135deg, var(--green) 0%, var(--dark-green) 100%);
+            border-radius: 10px;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 20px 60px var(--shadow);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Ribbons */
+        .ribbon-vertical {
+            position: absolute;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--light-gold) 50%, var(--gold) 100%);
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .ribbon-horizontal {
+            position: absolute;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--light-gold) 50%, var(--gold) 100%);
+            top: 30%;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        /* Bow */
+        .bow {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 80px;
+        }
+
+        .bow-left, .bow-right {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            border-radius: 50% 50% 0 50%;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.5);
+        }
+
+        .bow-left {
+            left: 0;
+            transform: rotate(-45deg);
+        }
+
+        .bow-right {
+            right: 0;
+            transform: rotate(45deg);
+        }
+
+        .bow-center {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--light-gold) 0%, var(--gold) 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Opening Animation */
+        .gift-box.opening .box-lid {
+            animation: lidOpen 1.5s ease-out forwards;
+        }
+
+        .box-lid {
+            position: absolute;
+            width: 100%;
+            height: 30%;
+            top: 0;
+            background: linear-gradient(135deg, var(--green) 0%, var(--dark-green) 100%);
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+            transform-origin: top;
+        }
+
+        @keyframes lidOpen {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(-120deg) translateY(-50px); opacity: 0; }
+        }
+
+        /* Token Reveal */
+        .token-reveal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 10px 40px rgba(243, 156, 18, 0.6);
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .token-reveal.show {
+            animation: tokenPop 1s ease-out 0.8s forwards;
+        }
+
+        @keyframes tokenPop {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-180deg); opacity: 0; }
+            60% { transform: translate(-50%, -50%) scale(1.2) rotate(10deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* Content Section */
+        .content {
+            text-align: center;
+            padding: 3rem 0;
+            opacity: 0;
+        }
+
+        .content.show {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .content h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            color: var(--white);
+            opacity: 0.9;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            color: #1a1a2e;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(243, 156, 18, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            opacity: 0;
+        }
+
+        .info-cards.show {
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(243, 156, 18, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(243, 156, 18, 0.5);
+            box-shadow: 0 15px 40px rgba(243, 156, 18, 0.2);
+        }
+
+        .info-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            color: var(--white);
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .big-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--light-gold);
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        /* Click prompt */
+        .click-prompt {
+            text-align: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .click-prompt.hide {
+            display: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .gift-box {
+                width: 250px;
+                height: 250px;
+            }
+
+            .token-reveal {
+                font-size: 4rem;
+            }
+
+            .content h2 {
+                font-size: 2rem;
+            }
+
+            .content p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                font-size: 1.1rem;
+                padding: 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo" id="logo">$GIFT</h1>
+            <p class="tagline" id="tagline">Unwrap Your Fortune on Solana</p>
+        </header>
+
+        <div class="gift-container">
+            <div class="gift-box" id="giftBox">
+                <div class="box-lid">
+                    <div class="bow">
+                        <div class="bow-left"></div>
+                        <div class="bow-right"></div>
+                        <div class="bow-center"></div>
+                    </div>
+                </div>
+                <div class="box-base">
+                    <div class="ribbon-vertical"></div>
+                    <div class="ribbon-horizontal"></div>
+                </div>
+                <div class="token-reveal" id="tokenReveal">$GIFT</div>
+            </div>
+        </div>
+
+        <p class="click-prompt" id="clickPrompt">✨ Click the gift to unwrap! ✨</p>
+
+        <div class="content" id="content">
+            <h2>Hold $GIFT, Win Big!</h2>
+            <p>
+                We have a <span class="highlight">secret wallet with 250 SOL</span> waiting to reward our community. 
+                During the gift launch, we'll airdrop lucky holders <span class="highlight">5 SOL each</span>. 
+                All you have to do is <span class="highlight">hold $GIFT</span> and unwrap your fortune!
+            </p>
+            
+            <a href="https://x.com/GiftTokenSOL" target="_blank" rel="noopener noreferrer" class="cta-button">
+                🎁 Follow Our X
+            </a>
+
+            <div class="info-cards" id="infoCards">
+                <div class="info-card">
+                    <h3>💰 Prize Pool</h3>
+                    <span class="big-number">250</span>
+                    <p>SOL in our secret wallet ready to be distributed to lucky holders</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Airdrop Amount</h3>
+                    <span class="big-number">5</span>
+                    <p>SOL per lucky winner during the gift launch phase</p>
+                </div>
+                <div class="info-card">
+                    <h3>✅ How to Win</h3>
+                    <span class="big-number">HOLD</span>
+                    <p>Simply hold $GIFT tokens in your wallet to be eligible for airdrops</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Gift box opening animation
+        let isOpened = false;
+        const giftBox = document.getElementById('giftBox');
+        const tokenReveal = document.getElementById('tokenReveal');
+        const content = document.getElementById('content');
+        const infoCards = document.getElementById('infoCards');
+        const logo = document.getElementById('logo');
+        const tagline = document.getElementById('tagline');
+        const clickPrompt = document.getElementById('clickPrompt');
+
+        giftBox.addEventListener('click', function() {
+            if (!isOpened) {
+                isOpened = true;
+                this.classList.add('opening');
+                tokenReveal.classList.add('show');
+                clickPrompt.classList.add('hide');
+                
+                // Show content after animation
+                setTimeout(() => {
+                    logo.classList.add('show');
+                    tagline.classList.add('show');
+                    content.classList.add('show');
+                    infoCards.classList.add('show');
+                    
+                    // Create confetti effect
+                    createConfetti();
+                }, 1500);
+            }
+        });
+
+        // Confetti effect
+        function createConfetti() {
+            const colors = ['#f39c12', '#f1c40f', '#2ecc71', '#27ae60'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = '50%';
+                confetti.style.top = '40%';
+                confetti.style.opacity = '1';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '1000';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 10 + 5;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity - 5;
+
+                let x = 0;
+                let y = 0;
+                let opacity = 1;
+
+                const animate = () => {
+                    y += vy;
+                    x += vx;
+                    opacity -= 0.02;
+
+                    confetti.style.transform = `translate(${x}px, ${y}px) rotate(${y * 2}deg)`;
+                    confetti.style.opacity = opacity;
+
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        confetti.remove();
+                    }
+                };
+
+                requestAnimationFrame(animate);
+            }
+        }
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
